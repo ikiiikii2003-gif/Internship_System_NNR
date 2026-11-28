@@ -1,0 +1,13 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <p>Hello, <strong>{{ user.username }}</strong>!</p>
+  <ul>
+    <li>Full name: {{ user.get_full_name|default:"-" }}</li>
+    <li>Email: {{ user.email|default:"-" }}</li>
+    <li>Student ID: {{ user.student_id|default:"-" }}</li>
+    <li>Faculty: {{ user.faculty|default:"-" }}</li>
+    <li>Groups: {% for g in user.groups.all %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}</li>
+  </ul>
+{% endblock %}
